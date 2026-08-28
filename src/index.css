@@ -122,7 +122,12 @@ img { max-width: 100%; display: block; }
 .slide-inner {
   height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: clamp(88px, 13vw, 132px) 0 clamp(48px, 8vw, 80px);
+  /* Short slides (Fit, About, Skills…) sit centered instead of pinned to the top with
+     empty space below; a slide taller than the viewport (case studies) just falls back
+     to top-aligned + scrollable — "safe" keeps a tall slide's top edge from being clipped. */
+  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
 }
+.slide-inner > .wrap { width: 100%; }
 
 /* Reduced-motion: fall back to a normal stacked, natively-scrollable page. */
 @media (prefers-reduced-motion: reduce) {
