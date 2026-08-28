@@ -1,10 +1,28 @@
-import { contact } from '../data/content.js'
+import { education, contact } from '../data/content.js'
 import Footer from './Footer.jsx'
 
-export default function SectionContact() {
+export default function SectionRecordContact() {
   return (
     <>
-      <div className="contact reveal">
+      <div id="education">
+        <div className="sec-head reveal">
+          <p className="eyebrow">
+            06 · <em>RECORD</em>
+          </p>
+          <h2>학력 · 자격 · 교육</h2>
+        </div>
+        <div className="table">
+          {education.map((row) => (
+            <div className="trow reveal" key={row.label}>
+              <span className="tdate">{row.date}</span>
+              <span className="tlabel">{row.label}</span>
+              <span className="torg">{row.org}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="contact reveal" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <p className="eyebrow">
           07 · <em>CONTACT</em>
         </p>

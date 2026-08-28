@@ -9,8 +9,7 @@ import SectionProjects from './components/SectionProjects.jsx'
 import CaseKins from './components/CaseKins.jsx'
 import CaseFems from './components/CaseFems.jsx'
 import CaseKraken from './components/CaseKraken.jsx'
-import SectionEducation from './components/SectionEducation.jsx'
-import SectionContact from './components/SectionContact.jsx'
+import SectionRecordContact from './components/SectionRecordContact.jsx'
 import { useTheme } from './hooks/useTheme.js'
 import { usePagedSlides } from './hooks/usePagedSlides.js'
 import { useSlideReveal } from './hooks/useSlideReveal.js'
@@ -26,8 +25,7 @@ const SLIDES = [
   { id: 'case-kins', Comp: CaseKins },
   { id: 'case-fems', Comp: CaseFems },
   { id: 'case-kraken', Comp: CaseKraken },
-  { id: 'education', Comp: SectionEducation },
-  { id: 'contact', Comp: SectionContact },
+  { id: 'contact', Comp: SectionRecordContact },
 ]
 const IDS = SLIDES.map((s) => s.id)
 
