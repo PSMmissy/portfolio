@@ -1,0 +1,48 @@
+import { contact } from '../data/content.js'
+import Footer from './Footer.jsx'
+
+export default function SectionContact() {
+  return (
+    <>
+      <div className="contact reveal">
+        <p className="eyebrow">
+          07 · <em>CONTACT</em>
+        </p>
+        <h2>
+          새로운 팀에서
+          <br />
+          다음 시스템을 만들고 싶습니다
+        </h2>
+        <p className="lede">
+          풀스택 개발, 데이터 정합성이 중요한 시스템 설계, AI 연동 관련 이야기라면 언제든 편하게 연락
+          주세요.
+        </p>
+        <div className="contact-links">
+          <a href={`mailto:${contact.email}`}>
+            <span>
+              <span className="k mono">EMAIL</span>
+              <br />
+              <span className="v">{contact.email}</span>
+            </span>
+            <span className="arrow">↗</span>
+          </a>
+          <div className="row">
+            <span>
+              <span className="k mono">LOCATION</span>
+              <br />
+              <span className="v">{contact.location}</span>
+            </span>
+          </div>
+          <div className="row">
+            <span>
+              <span className="k mono">STATUS</span>
+              <br />
+              <span className="v">{contact.status}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </>
+  )
+}
