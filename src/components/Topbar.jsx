@@ -10,7 +10,7 @@ const NAV = [
 ]
 
 export default function Topbar({ theme, onToggleTheme }) {
-  const { activeId, goToId } = useNav()
+  const { goToId, isActive } = useNav()
 
   return (
     <div className="topbar">
@@ -32,7 +32,7 @@ export default function Topbar({ theme, onToggleTheme }) {
             <a
               key={n.id}
               href={`#${n.id}`}
-              className={activeId === n.id ? 'active' : ''}
+              className={isActive(n.id) ? 'active' : ''}
               onClick={(e) => {
                 e.preventDefault()
                 goToId(n.id)

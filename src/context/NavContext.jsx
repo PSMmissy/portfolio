@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react'
 export const NavContext = createContext({
   activeId: 'top',
   goToId: () => {},
+  isActive: () => false,
 })
 
 export const useNav = () => useContext(NavContext)
