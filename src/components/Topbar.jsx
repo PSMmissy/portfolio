@@ -1,4 +1,5 @@
 import { useNav } from '../context/NavContext.jsx'
+import ScrollProgress from './ScrollProgress.jsx'
 
 const NAV = [
   { id: 'fit', label: '적합성' },
@@ -47,6 +48,7 @@ export default function Topbar({ theme, onToggleTheme }) {
           <span className={theme === 'light' ? 'on' : ''}>LIGHT</span>
         </button>
       </div>
+      <ScrollProgress />
     </div>
   )
 }

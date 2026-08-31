@@ -1,9 +1,6 @@
-import { primaryStack, proficiency, skillGroups, projectsOverview } from '../data/content.js'
-import { useNav } from '../context/NavContext.jsx'
+import { primaryStack, proficiency, skillGroups } from '../data/content.js'
 
-export default function SectionSkillsProjects() {
-  const { goToId } = useNav()
-
+export default function SectionSkills() {
   return (
     <>
       <div className="sec-head reveal">
@@ -30,9 +27,9 @@ export default function SectionSkillsProjects() {
       <p className="eyebrow reveal" style={{ marginBottom: 14 }}>
         숙련도
       </p>
-      <div className="prof-list reveal">
+      <div className="prof-list">
         {proficiency.map((p) => (
-          <div className="prof-item" key={p.label}>
+          <div className="prof-item reveal" key={p.label}>
             <div className="plabel">
               <span>{p.label}</span>
               <span>{p.level}</span>
@@ -57,42 +54,6 @@ export default function SectionSkillsProjects() {
             </div>
           </div>
         ))}
-      </div>
-
-      <div id="projects" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
-        <div className="sec-head reveal">
-          <p className="eyebrow">
-            05 · <em>SELECTED WORKS</em>
-          </p>
-          <h2>핵심 프로젝트</h2>
-        </div>
-        <div className="proj-grid">
-          {projectsOverview.map((p) => (
-            <a
-              href={`#${p.id}`}
-              className="proj-card reveal"
-              key={p.id}
-              onClick={(e) => {
-                e.preventDefault()
-                goToId(p.id)
-              }}
-            >
-              <div>
-                <div className="pnum mono">{p.num}</div>
-                <div className="pname">
-                  {p.name}
-                  <br />
-                  {p.nameLine2}
-                </div>
-                <div className="ptag">{p.tag}</div>
-              </div>
-              <p className="pdesc">{p.desc}</p>
-              <div className="metric">
-                자세히 보기 <span>→</span>
-              </div>
-            </a>
-          ))}
-        </div>
       </div>
     </>
   )

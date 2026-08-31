@@ -69,12 +69,10 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
-  font-size: 16px; line-height: 1.65; position: relative; overflow: hidden;
+  font-size: 16px; line-height: 1.65; position: relative;
   word-break: keep-all;
-}
-/* Reduced-motion visitors get the plain, natively-scrollable page — no wheel/touch hijack (see usePagedSlides). */
-@media (prefers-reduced-motion: reduce) {
-  body { overflow: auto; }
+  /* Room at the very end of the page for the fixed status bar (see StatusBar). */
+  padding-bottom: 34px;
 }
 
 body::before {
@@ -107,49 +105,53 @@ img { max-width: 100%; display: block; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); position: relative; z-index: 1; }
 
-/* ============ Slides (paged, PPT-style scroll) ============ */
-.slides-viewport { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
+/* ============ Slides (continuous scroll, scroll-progress driven) ============ */
+.slides-viewport { position: relative; width: 100%; }
 
-.slide {
-  position: absolute; inset: 0; height: 100dvh;
-  transition: transform 0.7s cubic-bezier(.22,.7,.2,1), opacity 0.45s ease;
-  opacity: 0; pointer-events: none;
-}
-.slide.state-active { transform: translateY(0); opacity: 1; pointer-events: auto; z-index: 2; }
-.slide.state-above { transform: translateY(-100%); }
-.slide.state-below { transform: translateY(100%); }
-
-.slide-inner {
-  height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: clamp(88px, 13vw, 132px) 0 clamp(48px, 8vw, 80px);
-  /* Short slides (Fit, About, Skills…) sit centered instead of pinned to the top with
-     empty space below; a slide taller than the viewport (case studies) just falls back
-     to top-aligned + scrollable — "safe" keeps a tall slide's top edge from being clipped. */
-  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
-}
-.slide-inner > .wrap { width: 100%; }
-
-/* Reduced-motion: fall back to a normal stacked, natively-scrollable page. */
-@media (prefers-reduced-motion: reduce) {
-  .slides-viewport { height: auto; overflow: visible; }
-  .slide {
-    position: static; height: auto; opacity: 1 !important; pointer-events: auto !important;
-    transform: none !important; border-top: 1px solid var(--border);
-  }
-  .slide-inner { overflow: visible; padding: clamp(56px, 9vw, 96px) 0; }
-}
+.slide { position: relative; padding: clamp(64px, 9vw, 96px) 0 clamp(56px, 9vw, 88px); border-top: 1px solid var(--border); }
+.slide:first-child { border-top: none; }
+/* The hero still claims the full first screen for impact; every other section just
+   flows with generous padding — no more per-slide height locking or scroll clipping. */
+.slide.hero { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding-top: clamp(96px, 14vw, 140px); }
 
 .slide-dots {
   position: fixed; right: clamp(14px, 3vw, 28px); top: 50%; transform: translateY(-50%); z-index: 25;
   display: none; flex-direction: column; gap: 10px;
 }
 @media (min-width: 640px) { .slide-dots { display: flex; } }
-@media (prefers-reduced-motion: reduce) { .slide-dots { display: none; } }
 .slide-dots button {
   width: 8px; height: 8px; border-radius: 50%; padding: 0; cursor: pointer;
   border: 1px solid var(--border-strong); background: transparent; transition: background 0.2s ease, transform 0.2s ease;
 }
 .slide-dots button.active { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+
+/* ============ Grid marks (blueprint corner registration ticks) ============ */
+.grid-marks { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.grid-marks .mark { position: absolute; width: 9px; height: 9px; opacity: 0.55; }
+.grid-marks .mark::before,
+.grid-marks .mark::after { content: ""; position: absolute; background: var(--border-strong); }
+.grid-marks .mark::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.grid-marks .mark::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.grid-marks .mark-tl { top: 78px; left: max(20px, calc(50% - 540px)); }
+.grid-marks .mark-tr { top: 78px; right: max(20px, calc(50% - 540px)); }
+.grid-marks .mark-bl { bottom: 46px; left: max(20px, calc(50% - 540px)); }
+.grid-marks .mark-br { bottom: 46px; right: max(20px, calc(50% - 540px)); }
+@media (max-width: 880px) { .grid-marks { display: none; } }
+
+/* ============ Status bar (bottom HUD) ============ */
+.status-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 26; height: 34px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 clamp(16px, 3vw, 28px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px); border-top: 1px solid var(--border);
+  font-size: 0.68rem; letter-spacing: 0.03em; color: var(--text-faint);
+  pointer-events: none;
+}
+.status-bar .sb-center { display: none; }
+.status-bar .sb-right { display: none; }
+@media (min-width: 640px) { .status-bar .sb-center { display: inline; } }
+@media (min-width: 960px) { .status-bar .sb-right { display: inline; } }
 
 /* ============ Top bar ============ */
 .topbar {
@@ -190,29 +192,35 @@ img { max-width: 100%; display: block; }
 }
 .theme-toggle span.on { background: var(--bg-raised); color: var(--accent); box-shadow: 0 1px 2px var(--shadow); }
 
+/* ============ Scroll progress — pinned to the topbar's own bottom edge ============ */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; pointer-events: none; }
+.scroll-progress-bar { height: 100%; width: 0%; background: var(--accent); }
+
 /* ============ Hero ============ */
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: start; }
 @media (min-width: 880px) { .hero-grid { grid-template-columns: 1fr 220px; } }
 
 .hero .eyebrow { margin-bottom: 18px; }
+
+/* Name + decorative code-pattern backdrop — the pattern sits fully behind the glyphs
+   (not clipped into them) so legibility is untouched at any size/theme. */
+.hero .name-stage { position: relative; }
+.hero .name-pattern {
+  position: absolute; inset: 0; z-index: 0; margin: 0; padding: 0; overflow: hidden;
+  font-size: 0.82rem; line-height: 1.8; letter-spacing: 0.02em;
+  color: var(--text); opacity: 0.06; word-break: break-all;
+  pointer-events: none; user-select: none;
+}
 .hero h1 {
+  position: relative; z-index: 1;
   font-size: clamp(3rem, 9vw, 5.8rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.01em;
-  opacity: 0; transform: translateY(14px); animation: rise 0.7s cubic-bezier(.2,.7,.2,1) 0.05s forwards;
 }
 .hero .role {
   margin-top: 14px; font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--text-dim); font-weight: 500;
-  opacity: 0; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) 0.2s forwards;
 }
 .hero .role strong { color: var(--text); font-weight: 600; }
-.hero .lede {
-  margin-top: 22px; max-width: 58ch; font-size: 1.02rem; color: var(--text-dim);
-  opacity: 0; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) 0.32s forwards;
-}
-.hero .cta-row {
-  margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px;
-  opacity: 0; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) 0.42s forwards;
-}
-@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+.hero .lede { margin-top: 22px; max-width: 58ch; font-size: 1.02rem; color: var(--text-dim); }
+.hero .cta-row { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 3px;
@@ -224,13 +232,28 @@ img { max-width: 100%; display: block; }
 .btn-ghost { background: transparent; border-color: var(--border-strong); color: var(--text); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ID badge */
+/* ID badge — styled like a simple staff/employee card: lanyard notch, header
+   strip, photo, caption rows, barcode footer. Kept minimal per design feedback. */
 .id-badge {
-  background: var(--bg-raised); border: 1px solid var(--border); border-radius: 3px; padding: 10px;
-  opacity: 0; animation: rise 0.7s cubic-bezier(.2,.7,.2,1) 0.15s forwards;
+  position: relative; background: var(--bg-raised); border: 1px solid var(--border); border-radius: 3px;
+  padding: 20px 10px 10px;
+  /* Fade in/out is handled by the shared .reveal system (see useRevealOnScroll) so
+     the card tracks scroll position like the rest of the page instead of only
+     animating once on load. */
   justify-self: start; width: 176px;
 }
 @media (min-width: 880px) { .id-badge { justify-self: end; } }
+.id-badge-notch {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  width: 30px; height: 10px; background: var(--bg); border: 1px solid var(--border-strong);
+  border-top: none; border-radius: 0 0 6px 6px;
+}
+.id-badge-header {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.6rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-faint);
+  padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px dashed var(--border-strong);
+}
 .id-badge .photo {
   width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; border: 1px solid var(--border-strong);
   filter: grayscale(0.25) contrast(1.03);
@@ -240,7 +263,18 @@ img { max-width: 100%; display: block; }
   font-family: "IBM Plex Mono", monospace; font-size: 0.66rem; color: var(--text-faint);
 }
 .id-badge .cap b { color: var(--text); font-weight: 600; }
-.id-badge .id-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--status-ok); }
+.id-badge .id-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--status-ok); flex-shrink: 0; }
+.id-badge .id-no { font-size: 0.62rem; }
+.id-badge-barcode {
+  margin-top: 10px; height: 16px; border-radius: 1px; opacity: 0.5;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--text-faint) 0 2px, transparent 2px 3px,
+    var(--text-faint) 3px 4px, transparent 4px 7px,
+    var(--text-faint) 7px 8px, transparent 8px 13px,
+    var(--text-faint) 13px 14px, transparent 14px 16px
+  );
+}
 
 /* stat readout */
 .readout {
@@ -250,13 +284,12 @@ img { max-width: 100%; display: block; }
 @media (min-width: 640px) { .readout { grid-template-columns: repeat(4, 1fr); } }
 .stat {
   border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 18px 20px 20px;
-  opacity: 0; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) forwards;
 }
-.stat:nth-child(1) { animation-delay: 0.5s; } .stat:nth-child(2) { animation-delay: 0.58s; }
-.stat:nth-child(3) { animation-delay: 0.66s; } .stat:nth-child(4) { animation-delay: 0.74s; }
 .stat .num { font-family: "Big Shoulders", sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.4rem); color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
-.stat .bar { height: 2px; background: var(--accent); margin: 10px 0; width: 0; animation: grow 0.9s ease forwards; animation-delay: inherit; }
-@keyframes grow { to { width: 100%; } }
+/* The bar grows in step with its .stat card fading in (and retracts when it fades
+   back out) — driven by the same .reveal/.in toggle, no separate keyframe needed. */
+.stat .bar { height: 2px; background: var(--accent); margin: 10px 0; width: 0; transition: width 0.9s cubic-bezier(.2,.7,.2,1); transition-delay: inherit; }
+.stat.in .bar { width: 100%; }
 .stat .label { font-size: 0.78rem; color: var(--text-dim); }
 
 /* ============ Section shell ============ */
@@ -301,6 +334,14 @@ img { max-width: 100%; display: block; }
 
 .skill-group:nth-of-type(1) { transition-delay: 0s; } .skill-group:nth-of-type(2) { transition-delay: .08s; }
 .skill-group:nth-of-type(3) { transition-delay: .16s; } .skill-group:nth-of-type(4) { transition-delay: .24s; }
+
+.stat:nth-child(1) { transition-delay: 0s; }   .stat:nth-child(2) { transition-delay: .08s; }
+.stat:nth-child(3) { transition-delay: .16s; } .stat:nth-child(4) { transition-delay: .24s; }
+
+.prof-item:nth-of-type(1) { transition-delay: 0s; }   .prof-item:nth-of-type(2) { transition-delay: .05s; }
+.prof-item:nth-of-type(3) { transition-delay: .1s; }  .prof-item:nth-of-type(4) { transition-delay: .15s; }
+.prof-item:nth-of-type(5) { transition-delay: .2s; }  .prof-item:nth-of-type(6) { transition-delay: .25s; }
+.prof-item:nth-of-type(7) { transition-delay: .3s; }  .prof-item:nth-of-type(8) { transition-delay: .35s; }
 
 /* ============ Fit table (Why Me) ============ */
 .fit-table { border-top: 1px solid var(--border); }
@@ -369,8 +410,10 @@ img { max-width: 100%; display: block; }
 .prof-item .plabel { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 7px; }
 .prof-item .plabel span:last-child { font-family: "IBM Plex Mono", monospace; color: var(--text-faint); font-weight: 400; font-size: 0.78rem; }
 .prof-track { height: 6px; background: var(--bg-inset); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
-.prof-fill { height: 100%; background: var(--accent); width: var(--pct, 50%); border-radius: 2px; transform-origin: left; transform: scaleX(0); animation: fillbar 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: 0.2s; }
-@keyframes fillbar { to { transform: scaleX(1); } }
+/* Fills from 0 to its target % every time the row scrolls into view (and retracts
+   when it scrolls back out) — driven by the row's own .reveal/.in toggle. */
+.prof-fill { height: 100%; background: var(--accent); width: 0%; border-radius: 2px; transition: width 1s cubic-bezier(.2,.7,.2,1); transition-delay: inherit; }
+.prof-item.in .prof-fill { width: var(--pct, 50%); }
 
 .skill-grid { display: grid; gap: 28px 40px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .skill-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -426,6 +469,7 @@ img { max-width: 100%; display: block; }
 
 .case-intro { color: var(--text-dim); font-size: 0.98rem; max-width: 68ch; }
 .case-intro + .chip-row, .info-box + .chip-row { margin-top: 18px; }
+.info-box + .split-2 { margin-top: 32px; }
 .info-box {
   margin-top: 20px; background: var(--bg-raised); border: 1px solid var(--border); border-radius: 2px;
   padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.84rem;

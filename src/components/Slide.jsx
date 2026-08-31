@@ -1,11 +1,9 @@
-export default function Slide({ id, index, activeIndex, setInnerRef, className = '', children }) {
-  const state = index === activeIndex ? 'state-active' : index < activeIndex ? 'state-above' : 'state-below'
-
+// A section in the normal document flow — no more per-slide positioning/overflow
+// state; the page just scrolls. `id` is what useActiveSection/scrollIntoView target.
+export default function Slide({ id, className = '', children }) {
   return (
-    <section id={id} className={`slide ${state} ${className}`.trim()} aria-hidden={index !== activeIndex}>
-      <div className="slide-inner" ref={(el) => setInnerRef(index, el)}>
-        <div className="wrap">{children}</div>
-      </div>
+    <section id={id} className={`slide ${className}`.trim()}>
+      <div className="wrap">{children}</div>
     </section>
   )
 }

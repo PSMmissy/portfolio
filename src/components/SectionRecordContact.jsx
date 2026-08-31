@@ -44,6 +44,14 @@ export default function SectionRecordContact() {
             </span>
             <span className="arrow">↗</span>
           </a>
+          <a href={contact.github.url} target="_blank" rel="noopener noreferrer">
+            <span>
+              <span className="k mono">GITHUB</span>
+              <br />
+              <span className="v">{contact.github.label}</span>
+            </span>
+            <span className="arrow">↗</span>
+          </a>
           <div className="row">
             <span>
               <span className="k mono">LOCATION</span>

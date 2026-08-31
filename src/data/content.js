@@ -69,9 +69,17 @@ export const experience = [
 export const proficiency = [
   { label: 'Java', level: 'Expert', pct: 92 },
   { label: 'Spring Framework', level: 'Advanced', pct: 82 },
-  { label: 'C#', level: 'Intermediate', pct: 58 },
+  { label: 'React', level: 'Advanced', pct: 80 },
+  { label: 'AG Grid', level: 'Advanced', pct: 70 },
   { label: 'SQL', level: 'Intermediate', pct: 65 },
+  { label: 'C#', level: 'Intermediate', pct: 58 },
   { label: 'JavaScript', level: 'Intermediate', pct: 55 },
+  { label: 'Bootstrap', level: 'Intermediate', pct: 50 },
+  { label: 'React Native', level: 'Intermediate', pct: 45 },
+  { label: 'TypeScript', level: 'Intermediate', pct: 45 },
+  { label: 'jQuery', level: 'Intermediate', pct: 40 },
+  { label: 'Vue.js', level: 'Beginner', pct: 30 },
+  { label: 'Flutter', level: 'Beginner', pct: 25 },
 ]
 
 export const skillGroups = [
@@ -82,9 +90,12 @@ export const skillGroups = [
 ]
 
 export const primaryStack = {
-  name: 'Java',
-  desc: '백엔드 · 서버 개발 전문',
-  chips: ['Spring Framework', 'Spring Boot', 'JPA', 'MyBatis / iBatis', 'RestAPI', 'JSP', 'Node.js', 'PHP'],
+  name: 'Front / Back',
+  desc: '풀스택 개발 전문',
+  chips: [
+    'Spring Framework', 'Spring Boot', 'JPA', 'MyBatis / iBatis', 'RestAPI', 'JSP', 'Node.js', 'PHP',
+    'ReactJS', 'JavaScript', 'TypeScript', 'AG Grid',
+  ],
 }
 
 export const projectsOverview = [
@@ -117,6 +128,8 @@ export const projectsOverview = [
 export const kinsCase = {
   meta: { period: '2026.06.01 ~ 2026.08.12', headcount: '1명' },
   context: '2026 제조 AI 데이터 활용 경진대회 출품작 · Kraken Insight [KINS]',
+  site: { url: 'https://kins.sbuild.site', label: 'kins.sbuild.site' },
+  demoAccount: 'nine / 9988',
   problems: [
     { title: '사후 대응형 유지보수의 한계', body: '고장이 난 뒤에야 작업요청이 등록 — 실측 데이터로 자동 트리거되는 예지보전 체계 부재' },
     { title: '정적·획일적인 임계값 판단', body: '기준값이 설비 특성을 반영하지 못해 담당자 감(感)에 의존 — 오탐·누락 발생' },
@@ -202,6 +215,7 @@ export const stats = [
 
 export const contact = {
   email: 'vkeo3134@naver.com',
+  github: { url: 'https://github.com/PSMmissy', label: 'github.com/PSMmissy' },
   location: '경기 수원 · 수도권 근무 가능',
   status: '재직 중 · 새로운 기회 탐색 중',
 }

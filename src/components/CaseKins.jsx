@@ -17,6 +17,19 @@ export default function CaseKins() {
         headcount={kinsCase.meta.headcount}
       />
 
+      <div className="info-box reveal">
+        <div>
+          <span className="k">사이트</span>
+          <a href={kinsCase.site.url} target="_blank" rel="noopener noreferrer">
+            {kinsCase.site.label}
+          </a>
+        </div>
+        <div>
+          <span className="k">데모 계정</span>
+          {kinsCase.demoAccount}
+        </div>
+      </div>
+
       <div className="split-2">
         <div className="problem-list">
           <p className="eyebrow" style={{ marginBottom: 4 }}>
