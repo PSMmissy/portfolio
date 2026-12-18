@@ -318,7 +318,7 @@ img { max-width: 100%; display: block; }
 
 .trow:nth-of-type(1) { transition-delay: 0s; }  .trow:nth-of-type(2) { transition-delay: .05s; }
 .trow:nth-of-type(3) { transition-delay: .1s; } .trow:nth-of-type(4) { transition-delay: .15s; }
-.trow:nth-of-type(5) { transition-delay: .2s; }
+.trow:nth-of-type(5) { transition-delay: .2s; }  .trow:nth-of-type(6) { transition-delay: .25s; } .trow:nth-of-type(7) { transition-delay: .3s; }
 
 .phase-row:nth-of-type(1) { transition-delay: 0s; }  .phase-row:nth-of-type(2) { transition-delay: .07s; }
 .phase-row:nth-of-type(3) { transition-delay: .14s; } .phase-row:nth-of-type(4) { transition-delay: .21s; }
@@ -425,6 +425,41 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border-strong); border-radius: 3px; color: var(--text-dim);
 }
 
+/* ============ Career projects ============ */
+.cp-list { display: grid; gap: 22px; }
+.cp-card {
+  background: var(--bg-raised); border: 1px solid var(--border); border-left: 2px solid var(--accent);
+  border-radius: 2px; padding: clamp(18px, 3vw, 26px);
+}
+.cp-head { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start; }
+.cp-num { font-family: "Big Shoulders", sans-serif; font-weight: 800; color: var(--accent); font-size: 1.5rem; line-height: 1.1; }
+.cp-titles h3 { font-family: "Gothic A1", sans-serif; font-weight: 800; font-size: 1.18rem; }
+.cp-client { font-size: 0.84rem; color: var(--text-faint); margin-top: 2px; }
+.cp-meta { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cp-period { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; color: var(--text-faint); }
+@media (min-width: 760px) {
+  .cp-head { grid-template-columns: auto 1fr auto; }
+  .cp-meta { grid-column: 3; flex-direction: column; align-items: flex-end; gap: 6px; }
+}
+.cp-summary { margin-top: 14px; color: var(--text-dim); font-size: 0.95rem; max-width: 80ch; }
+.cp-metrics { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-metric {
+  font-size: 0.78rem; font-weight: 600; color: var(--accent); background: var(--accent-wash);
+  padding: 4px 10px; border-radius: 3px;
+}
+.cp-grid { margin-top: 18px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .cp-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.cp-col { border-top: 1px dashed var(--border-strong); padding-top: 12px; }
+.cp-col h4 { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-faint); margin-bottom: 8px; }
+.cp-result h4 { color: var(--accent); }
+.cp-col ul { display: grid; gap: 7px; }
+.cp-col li { font-size: 0.88rem; color: var(--text-dim); padding-left: 14px; position: relative; }
+.cp-col li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; background: var(--border-strong); }
+.cp-result li::before { background: var(--accent); }
+.cp-foot { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.cp-link { font-size: 0.84rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+.cp-link:hover { text-decoration: underline; }
+
 /* ============ Projects overview ============ */
 .proj-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .proj-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -524,6 +559,30 @@ img { max-width: 100%; display: block; }
 .trow .tdate { font-family: "IBM Plex Mono", monospace; color: var(--text-faint); font-size: 0.78rem; }
 .trow .tlabel { color: var(--text); }
 .trow .torg { color: var(--text-faint); font-size: 0.8rem; text-align: right; }
+
+/* Certificate viewer */
+.cert-btn {
+  margin-left: 10px; font: inherit; font-size: 0.74rem; font-weight: 600; color: var(--accent);
+  background: var(--accent-wash); border: 0; border-radius: 3px; padding: 3px 9px; cursor: pointer;
+  vertical-align: 1px;
+}
+.cert-btn:hover { text-decoration: underline; }
+.cert-dialog {
+  padding: 0; border: 1px solid var(--border-strong); border-radius: 3px;
+  background: var(--bg-raised); color: var(--text);
+  width: min(560px, 92vw); max-height: 92vh;
+}
+.cert-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+.cert-dialog figure { margin: 0; display: flex; flex-direction: column; max-height: 92vh; }
+.cert-dialog img { display: block; width: 100%; height: auto; min-height: 0; object-fit: contain; flex: 1 1 auto; }
+.cert-dialog figcaption {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 14px; font-size: 0.78rem; color: var(--text-faint); border-top: 1px solid var(--border);
+}
+.cert-close {
+  font: inherit; font-weight: 600; color: var(--text); background: transparent;
+  border: 1px solid var(--border-strong); border-radius: 3px; padding: 4px 12px; cursor: pointer;
+}
 
 /* ============ Contact / footer ============ */
 .contact h2 { font-family: "Gothic A1", sans-serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem); max-width: 14ch; }

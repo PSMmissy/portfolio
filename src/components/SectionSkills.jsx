@@ -5,7 +5,7 @@ export default function SectionSkills() {
     <>
       <div className="sec-head reveal">
         <p className="eyebrow">
-          04 · <em>STACK</em>
+          05 · <em>STACK</em>
         </p>
         <h2>스킬</h2>
       </div>

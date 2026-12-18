@@ -20,9 +20,9 @@ export default function SectionAbout() {
           </p>
           <p>
             2025년 스마터빌드㈜로 이직한 이후에는 자체 솔루션 개발에 집중하고 있습니다. 설비관리시스템(FEMS)의
-            백엔드를 <strong>Java·Spring Boot·eGovFrame</strong> 기반으로 처음부터 설계했고, ReactJS
-            프론트엔드와 Java 서버를 모두 다루는 <strong>Kraken 솔루션</strong>을 단독으로
-            구축·고도화했습니다.
+            백엔드를 <strong>Java·Spring Boot·eGovFrame</strong> 기반으로 처음부터 설계했고, 차세대
+            설비관리 플랫폼 <strong>KRAKEN</strong>의 PL로 아키텍처·인프라·CI/CD를 총괄해 버전 1을
+            완성했습니다.
           </p>
           <p>
             최근에는 설비 이상 신호를 실시간으로 감지하고 LLM을 연동해 자연어 리포트로 요약하는 예지보전

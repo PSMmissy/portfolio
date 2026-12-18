@@ -1,13 +1,23 @@
+import { useRef, useState } from 'react'
 import { education, contact } from '../data/content.js'
+import { images } from '../assets/images/index.js'
 import Footer from './Footer.jsx'
 
 export default function SectionRecordContact() {
+  const dialogRef = useRef(null)
+  const [cert, setCert] = useState(null)
+
+  function openCert(c) {
+    setCert(c)
+    dialogRef.current?.showModal()
+  }
+
   return (
     <>
       <div id="education">
         <div className="sec-head reveal">
           <p className="eyebrow">
-            06 · <em>RECORD</em>
+            07 · <em>RECORD</em>
           </p>
           <h2>학력 · 자격 · 교육</h2>
         </div>
@@ -15,16 +25,42 @@ export default function SectionRecordContact() {
           {education.map((row) => (
             <div className="trow reveal" key={row.label}>
               <span className="tdate">{row.date}</span>
-              <span className="tlabel">{row.label}</span>
+              <span className="tlabel">
+                {row.label}
+                {row.cert && (
+                  <button type="button" className="cert-btn" onClick={() => openCert(row.cert)}>
+                    자격증 보기
+                  </button>
+                )}
+              </span>
               <span className="torg">{row.org}</span>
             </div>
           ))}
         </div>
       </div>
 
+      {/* Native modal: Esc closes it; clicking the backdrop (the dialog itself) closes it too. */}
+      <dialog
+        ref={dialogRef}
+        className="cert-dialog"
+        onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()}
+      >
+        {cert && (
+          <figure>
+            <img src={images[cert.image]} alt={cert.alt} />
+            <figcaption>
+              <span>{cert.note}</span>
+              <button type="button" className="cert-close" onClick={() => dialogRef.current.close()}>
+                닫기
+              </button>
+            </figcaption>
+          </figure>
+        )}
+      </dialog>
+
       <div className="contact reveal" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <p className="eyebrow">
-          07 · <em>CONTACT</em>
+          08 · <em>CONTACT</em>
         </p>
         <h2>
           새로운 팀에서

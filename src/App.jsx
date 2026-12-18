@@ -7,6 +7,7 @@ import Hero from './components/Hero.jsx'
 import SectionFit from './components/SectionFit.jsx'
 import SectionAbout from './components/SectionAbout.jsx'
 import SectionExperience from './components/SectionExperience.jsx'
+import SectionCareerProjects from './components/SectionCareerProjects.jsx'
 import SectionSkills from './components/SectionSkills.jsx'
 import SectionProjects from './components/SectionProjects.jsx'
 import CaseKins from './components/CaseKins.jsx'
@@ -23,6 +24,7 @@ const SLIDES = [
   { id: 'fit', Comp: SectionFit },
   { id: 'about', Comp: SectionAbout },
   { id: 'experience', Comp: SectionExperience },
+  { id: 'career-projects', Comp: SectionCareerProjects },
   { id: 'skills', Comp: SectionSkills },
   { id: 'projects', Comp: SectionProjects },
   { id: 'case-kins', Comp: CaseKins },

@@ -8,7 +8,7 @@ export default function SectionProjects() {
     <>
       <div className="sec-head reveal">
         <p className="eyebrow">
-          05 · <em>SELECTED WORKS</em>
+          06 · <em>SELECTED WORKS</em>
         </p>
         <h2>핵심 프로젝트</h2>
       </div>
