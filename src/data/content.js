@@ -341,9 +341,23 @@ export const education = [
   { date: '2026.05–06', label: 'Building LLM Applications With Prompt Engineering', org: 'NVIDIA' },
   {
     date: '2026.12',
+    label: '한국사능력검정시험 1급',
+    org: '국사편찬위원회',
+    cert: {
+      image: 'cert-korean-history',
+      alt: '한국사능력검정시험 1급 인증서 (생년월일 가림)',
+      note: '생년월일은 가렸습니다.',
+    },
+  },
+  {
+    date: '2026.12',
     label: '정보처리기사 취득 (국가기술자격)',
     org: '과학기술정보통신부 · 한국산업인력공단',
-    cert: { image: 'cert-info-processing-engineer', alt: '정보처리기사 국가기술자격증 (일부 정보 가림)' },
+    cert: {
+      image: 'cert-info-processing-engineer',
+      alt: '정보처리기사 국가기술자격증 (일부 정보 가림)',
+      note: '생년월일 · 관리번호 · 진위확인 코드는 가렸습니다.',
+    },
   },
 ]
 

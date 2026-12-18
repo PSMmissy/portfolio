@@ -5,8 +5,9 @@ import femsMainDashboard from './fems-main-dashboard.png'
 import femsMonthlyCost from './fems-monthly-cost.png'
 import krakenEquipmentDashboard from './kraken-equipment-dashboard.png'
 import krakenAiAssistant from './kraken-ai-assistant.png'
-// Masked copy: birth date, document number, QR and barcodes removed.
+// Masked copies of certificates: birth date (and any verification codes) removed.
 import certInfoProcessingEngineer from './cert-info-processing-engineer.jpg'
+import certKoreanHistory from './cert-korean-history.jpg'
 
 export const images = {
   profile,
@@ -17,4 +18,5 @@ export const images = {
   'kraken-equipment-dashboard': krakenEquipmentDashboard,
   'kraken-ai-assistant': krakenAiAssistant,
   'cert-info-processing-engineer': certInfoProcessingEngineer,
+  'cert-korean-history': certKoreanHistory,
 }

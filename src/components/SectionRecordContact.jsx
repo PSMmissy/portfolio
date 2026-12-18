@@ -49,7 +49,7 @@ export default function SectionRecordContact() {
           <figure>
             <img src={images[cert.image]} alt={cert.alt} />
             <figcaption>
-              <span>생년월일 · 관리번호 · 진위확인 코드는 가렸습니다.</span>
+              <span>{cert.note}</span>
               <button type="button" className="cert-close" onClick={() => dialogRef.current.close()}>
                 닫기
               </button>
