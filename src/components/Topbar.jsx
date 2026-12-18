@@ -5,6 +5,7 @@ const NAV = [
   { id: 'fit', label: '적합성' },
   { id: 'about', label: '소개' },
   { id: 'experience', label: '경력' },
+  { id: 'career-projects', label: '대표 프로젝트' },
   { id: 'skills', label: '스킬' },
   { id: 'projects', label: '프로젝트' },
   { id: 'contact', label: '연락' },

@@ -7,7 +7,7 @@ export default function SectionRecordContact() {
       <div id="education">
         <div className="sec-head reveal">
           <p className="eyebrow">
-            06 · <em>RECORD</em>
+            07 · <em>RECORD</em>
           </p>
           <h2>학력 · 자격 · 교육</h2>
         </div>
@@ -24,7 +24,7 @@ export default function SectionRecordContact() {
 
       <div className="contact reveal" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <p className="eyebrow">
-          07 · <em>CONTACT</em>
+          08 · <em>CONTACT</em>
         </p>
         <h2>
           새로운 팀에서

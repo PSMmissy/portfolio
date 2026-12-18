@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import CaseHeader from './CaseHeader.jsx'
 import ShotsGrid from './ShotsGrid.jsx'
 import { krakenCase } from '../data/content.js'
@@ -11,10 +12,10 @@ export default function CaseKraken() {
             PROJECT 03 · <em>KRAKEN</em>
           </>
         }
-        title="Kraken 솔루션"
+        title="KRAKEN 차세대 설비관리 플랫폼"
         context={krakenCase.context}
         period={krakenCase.meta.period}
-        headcount={krakenCase.meta.headcount}
+        role={krakenCase.meta.role}
       />
 
       <p className="case-intro reveal">{krakenCase.intro}</p>
@@ -39,6 +40,35 @@ export default function CaseKraken() {
       </div>
 
       <ShotsGrid shots={krakenCase.shots} />
+
+      <div style={{ marginTop: 56 }}>
+        <p className="eyebrow reveal">
+          인프라 운영 · <em>CI/CD PIPELINE</em>
+        </p>
+        <p className="sec-sub reveal" style={{ marginTop: 8 }}>
+          Gitea + Jenkins 빌드·배포 파이프라인 직접 설계·구축
+        </p>
+
+        <div className="pipeline">
+          {krakenCase.pipeline.map((step, i) => (
+            <Fragment key={step.n}>
+              <div
+                className={`pipe-step reveal${step.hot ? ' hot' : ''}`}
+                style={{ transitionDelay: `${i * 0.08}s` }}
+              >
+                <div className="pn">{step.n}</div>
+                <div className="pt">{step.title}</div>
+                <div className="pd">
+                  {step.detail[0]}
+                  <br />
+                  {step.detail[1]}
+                </div>
+              </div>
+              {i < krakenCase.pipeline.length - 1 && <div className="pipe-arrow">→</div>}
+            </Fragment>
+          ))}
+        </div>
+      </div>
 
       <div className="phase-timeline">
         {krakenCase.phases.map((p) => (
