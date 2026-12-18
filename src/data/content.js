@@ -361,8 +361,21 @@ export const education = [
   },
 ]
 
+// 첫 출근일 (하이텍앤솔 입사). 이후 공백 없이 재직 중이라 이 날부터 오늘까지를 경력으로 계산.
+export const careerStart = '2021-12-01'
+
+// Whole years/months elapsed from `start` to `now`, e.g. "5Y 0M".
+// A month only counts once its day-of-month has been reached.
+export function formatCareerLength(start = careerStart, now = new Date()) {
+  const [y, m, d] = start.split('-').map(Number)
+  let months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m)
+  if (now.getDate() < d) months -= 1
+  months = Math.max(0, months)
+  return `${Math.floor(months / 12)}Y ${months % 12}M`
+}
+
 export const stats = [
-  { num: '4Y 7M', label: '총 실무 경력' },
+  { num: formatCareerLength(), label: '총 실무 경력' },
   { num: '25+', label: '설계한 REST API (FEMS)' },
   { num: '6', label: '참여한 SI 프로젝트' },
   { num: '1', label: '기획·구현한 AI 연동 시스템' },
