@@ -339,6 +339,12 @@ export const education = [
   { date: '2023.01', label: '코그넥스 비전프로(Vision Pro) 사용 교육', org: '㈜코그넥스코리아' },
   { date: '2023.06–07', label: '미라콤아이엔씨 Nexplant 사용 교육', org: '㈜미라콤아이엔씨' },
   { date: '2026.05–06', label: 'Building LLM Applications With Prompt Engineering', org: 'NVIDIA' },
+  {
+    date: '2026.12',
+    label: '정보처리기사 취득 (국가기술자격)',
+    org: '과학기술정보통신부 · 한국산업인력공단',
+    cert: { image: 'cert-info-processing-engineer', alt: '정보처리기사 국가기술자격증 (일부 정보 가림)' },
+  },
 ]
 
 export const stats = [
